@@ -1,0 +1,85 @@
+# Channel "tecs": Org1 + Org2, Raft ordering (3 nodes), endorsement by MAJORITY
+# of organisations (i.e. both Org1 and Org2 must endorse every transaction).
+Organizations:
+  - &OrdererOrg
+    Name: OrdererOrg
+    ID: OrdererMSP
+    MSPDir: crypto/ordererOrganizations/example.com/msp
+    Policies:
+      Readers: {Type: Signature, Rule: "OR('OrdererMSP.member')"}
+      Writers: {Type: Signature, Rule: "OR('OrdererMSP.member')"}
+      Admins:  {Type: Signature, Rule: "OR('OrdererMSP.admin')"}
+    OrdererEndpoints: [localhost:7050, localhost:8050, localhost:9050]
+  - &Org1
+    Name: Org1MSP
+    ID: Org1MSP
+    MSPDir: crypto/peerOrganizations/org1.example.com/msp
+    AnchorPeers: [{Host: localhost, Port: 7051}]
+    Policies:
+      Readers:      {Type: Signature, Rule: "OR('Org1MSP.admin', 'Org1MSP.peer', 'Org1MSP.client')"}
+      Writers:      {Type: Signature, Rule: "OR('Org1MSP.admin', 'Org1MSP.client')"}
+      Admins:       {Type: Signature, Rule: "OR('Org1MSP.admin')"}
+      Endorsement:  {Type: Signature, Rule: "OR('Org1MSP.peer')"}
+  - &Org2
+    Name: Org2MSP
+    ID: Org2MSP
+    MSPDir: crypto/peerOrganizations/org2.example.com/msp
+    AnchorPeers: [{Host: localhost, Port: 9051}]
+    Policies:
+      Readers:      {Type: Signature, Rule: "OR('Org2MSP.admin', 'Org2MSP.peer', 'Org2MSP.client')"}
+      Writers:      {Type: Signature, Rule: "OR('Org2MSP.admin', 'Org2MSP.client')"}
+      Admins:       {Type: Signature, Rule: "OR('Org2MSP.admin')"}
+      Endorsement:  {Type: Signature, Rule: "OR('Org2MSP.peer')"}
+
+Capabilities:
+  Channel: &ChannelCapabilities {V2_0: true}
+  Orderer: &OrdererCapabilities {V2_0: true}
+  Application: &ApplicationCapabilities {V2_5: true}
+
+Application: &ApplicationDefaults
+  Organizations:
+  Policies:
+    Readers: {Type: ImplicitMeta, Rule: "ANY Readers"}
+    Writers: {Type: ImplicitMeta, Rule: "ANY Writers"}
+    Admins:  {Type: ImplicitMeta, Rule: "MAJORITY Admins"}
+    LifecycleEndorsement: {Type: ImplicitMeta, Rule: "MAJORITY Endorsement"}
+    Endorsement:          {Type: ImplicitMeta, Rule: "MAJORITY Endorsement"}
+  Capabilities: *ApplicationCapabilities
+
+Orderer: &OrdererDefaults
+  OrdererType: etcdraft
+  Addresses: [localhost:7050, localhost:8050, localhost:9050]
+  BatchTimeout: 250ms
+  BatchSize:
+    MaxMessageCount: 500
+    AbsoluteMaxBytes: 99 MB
+    PreferredMaxBytes: 2 MB
+  EtcdRaft:
+    Consenters:
+      - {Host: localhost, Port: 7050, ClientTLSCert: crypto/ordererOrganizations/example.com/orderers/orderer1.example.com/tls/server.crt, ServerTLSCert: crypto/ordererOrganizations/example.com/orderers/orderer1.example.com/tls/server.crt}
+      - {Host: localhost, Port: 8050, ClientTLSCert: crypto/ordererOrganizations/example.com/orderers/orderer2.example.com/tls/server.crt, ServerTLSCert: crypto/ordererOrganizations/example.com/orderers/orderer2.example.com/tls/server.crt}
+      - {Host: localhost, Port: 9050, ClientTLSCert: crypto/ordererOrganizations/example.com/orderers/orderer3.example.com/tls/server.crt, ServerTLSCert: crypto/ordererOrganizations/example.com/orderers/orderer3.example.com/tls/server.crt}
+  Organizations:
+  Policies:
+    Readers: {Type: ImplicitMeta, Rule: "ANY Readers"}
+    Writers: {Type: ImplicitMeta, Rule: "ANY Writers"}
+    Admins:  {Type: ImplicitMeta, Rule: "MAJORITY Admins"}
+    BlockValidation: {Type: ImplicitMeta, Rule: "ANY Writers"}
+  Capabilities: *OrdererCapabilities
+
+Channel: &ChannelDefaults
+  Policies:
+    Readers: {Type: ImplicitMeta, Rule: "ANY Readers"}
+    Writers: {Type: ImplicitMeta, Rule: "ANY Writers"}
+    Admins:  {Type: ImplicitMeta, Rule: "MAJORITY Admins"}
+  Capabilities: *ChannelCapabilities
+
+Profiles:
+  TecsChannel:
+    <<: *ChannelDefaults
+    Orderer:
+      <<: *OrdererDefaults
+      Organizations: [*OrdererOrg]
+    Application:
+      <<: *ApplicationDefaults
+      Organizations: [*Org1, *Org2]

@@ -1,0 +1,7 @@
+{
+  "name": "tecs-gateway",
+  "version": "1.0.0",
+  "description": "HTTP sidecar exposing the Fabric Gateway to the Python client",
+  "main": "server.js",
+  "dependencies": { "@grpc/grpc-js": "^1.12.0", "@hyperledger/fabric-gateway": "~1.7.0" }
+}

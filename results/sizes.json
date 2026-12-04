@@ -1,0 +1,22 @@
+[
+ {
+  "scheme": "Ed25519",
+  "sig_bytes": 64,
+  "pub_bytes": 32
+ },
+ {
+  "scheme": "ECDSA-P256",
+  "sig_bytes": 72,
+  "pub_bytes": 91
+ },
+ {
+  "scheme": "RSA-2048-PSS",
+  "sig_bytes": 256,
+  "pub_bytes": 294
+ },
+ {
+  "scheme": "ML-DSA-65",
+  "sig_bytes": 3309,
+  "pub_bytes": 1952
+ }
+]

@@ -1,0 +1,9 @@
+{
+  "name": "manifestcc",
+  "version": "1.0.0",
+  "description": "ManifestCC: version-checked, signed manifest anchoring for tamper-evident cloud storage",
+  "main": "index.js",
+  "engines": { "node": ">=18" },
+  "scripts": { "start": "fabric-chaincode-node server --chaincode-address=$CHAINCODE_SERVER_ADDRESS --chaincode-id=$CHAINCODE_ID" },
+  "dependencies": { "fabric-contract-api": "~2.5.8", "fabric-shim": "~2.5.8" }
+}
