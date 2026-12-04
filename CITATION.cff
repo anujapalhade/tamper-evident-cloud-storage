@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "Tamper-evident cloud storage with AES-GCM, Ed25519 and Hyperledger Fabric"
+authors:
+  - family-names: Palhade
+    given-names: Anuja
+    alias: "Anuja Chincholkar"
+    orcid: "https://orcid.org/0009-0000-7779-9947"
+    affiliation: "Vikrant University, Gwalior; MIT Art, Design and Technology University, Pune"
+  - family-names: Vikhar
+    given-names: Pradnya
+    orcid: "https://orcid.org/0000-0001-9754-9048"
+    affiliation: "Vikrant University, Gwalior"
+license: MIT
+date-released: 2026-12-04
+preferred-citation:
+  type: article
+  title: "A Verifiable AES-GCM, Ed25519 and Hyperledger Fabric Framework for Tamper-Evident Cloud Storage: Design, Implementation and Comparative Evaluation"
+  authors:
+    - family-names: Palhade
+      given-names: Anuja
+    - family-names: Vikhar
+      given-names: Pradnya
+  year: 2026
+  notes: "Manuscript under review"

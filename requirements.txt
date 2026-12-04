@@ -1,0 +1,7 @@
+cryptography>=46.0
+ecdsa>=0.19
+pandas
+numpy
+scipy
+matplotlib
+psutil
